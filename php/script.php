@@ -9,7 +9,7 @@ $data = [
 ];
 
 $result = file_put_contents(
-    $file,
+    '../other/'. $file,
     json_encode($data, JSON_PRETTY_PRINT)
 );
 
