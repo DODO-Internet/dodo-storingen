@@ -64,4 +64,4 @@ comments.forEach((element) => {
         jsonarray.items.push(array_to_add);
     }
 });
-fs.writeFileSync("../other/data.json", JSON.stringify(jsonarray, null, 2));
+fs.writeFileSync("data.json", JSON.stringify(jsonarray, null, 2));

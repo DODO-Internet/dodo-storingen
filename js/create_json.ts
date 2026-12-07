@@ -47,6 +47,6 @@ comments.forEach((element: GitHubComment) => {
 });
 
 fs.writeFileSync(
-    "../other/data.json",
+    "data.json",
     JSON.stringify(jsonarray, null, 2)
 );
