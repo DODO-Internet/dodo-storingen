@@ -1,0 +1,72 @@
+name: Issue Handler
+
+on: issues: types: [opened, edited, labeled] issue_comment: types: [created, edited]
+
+jobs: run-script: # Alleen uitvoeren als het juiste label aanwezig is if: contains(github.event.issue.labels.*.name, 'Server down')
+
+runs-on: ubuntu-latest
+
+permissions:
+  contents: read
+  issues: read
+
+steps:
+  - name: Check write permissions
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ACTOR: ${{ github.actor }}
+      REPO: ${{ github.repository }}
+    run: |
+      PERMISSION=$(gh api \
+        "repos/$REPO/collaborators/$ACTOR/permission" \
+        --jq '.permission')
+
+      echo "User permission: $PERMISSION"
+
+      if [[ "$PERMISSION" != "write" && "$PERMISSION" != "admin" ]]; then
+        echo "User does not have write access"
+        exit 1
+      fi
+
+      echo "User has sufficient permissions"
+
+  - name: Checkout
+    uses: actions/checkout@v4
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: 22
+
+  - name: Install dependencies
+    run: |
+      npm ci
+      npm install -g tsx
+
+  - name: Get all issue comments
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    run: |
+      gh api \
+        --paginate \
+        "repos/$REPO/issues/$ISSUE_NUMBER/comments" \
+        > comments.json
+
+  - name: Run TypeScript script
+    run: tsx scripts/create_json.ts
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_ACTION: ${{ github.event.action }}
+      ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+      TRIGGERED_BY: ${{ github.actor }}
+
+      COMMENT_BODY: ${{ github.event.comment.body }}
+      COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+      COMMENT_ID: ${{ github.event.comment.id }}
