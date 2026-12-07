@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "watch": "tsc --watch",
+    "build": "tsc"
+  }
+}
