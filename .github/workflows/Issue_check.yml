@@ -55,7 +55,7 @@ steps:
         > comments.json
 
   - name: Run TypeScript script
-    run: tsx scripts/create_json.ts
+    run: tsx js/create_json.ts
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_REPOSITORY: ${{ github.repository }}
