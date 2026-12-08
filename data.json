@@ -1,0 +1,19 @@
+{
+  "server-1": {
+    "items": [
+      {
+        "title": "Titel van de issue",
+        "text": "Body van de issue",
+        "time": "2026-12-07T14:19:19Z"
+      },
+      {
+        "title": "",
+        "text": "Comment van een contributor",
+        "time": "2026-12-07T15:02:11Z"
+      }
+    ]
+  },
+  "server-2": {
+    "items": []
+  }
+}
