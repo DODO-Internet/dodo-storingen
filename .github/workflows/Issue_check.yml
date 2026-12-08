@@ -71,7 +71,7 @@ jobs:
           COMMENT_BODY: ${{ github.event.comment.body }}
           COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
           COMMENT_ID: ${{ github.event.comment.id }}
-          ISSUE_LABELS: ${{ toJson(github.event.issue.labels) }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
           UPLOAD_TIME: ${{ github.event.issue.created_at }}
 
       - name: Commit and push data.json
