@@ -8,23 +8,21 @@ async function loadData() {
             if (Array.isArray(serverData.items)) {
                 serverData.items.forEach((item) => {
                     const div = document.createElement('div');
+                    div.className = 'info_keeper';
                     if (item.title) {
-                        console.log(item.title);
-                        const title = document.createElement("h3");
+                        const title = document.createElement("h1");
                         title.textContent = item.title;
                         div.appendChild(title);
                     }
+                    if (item.time) {
+                        const time = document.createElement("h3");
+                        time.textContent = item.time;
+                        div.appendChild(time);
+                    }
                     if (item.text) {
-                        console.log(item.text);
                         const text = document.createElement("p");
                         text.textContent = item.text;
                         div.appendChild(text);
-                    }
-                    if (item.time) {
-                        console.log(item.time);
-                        const time = document.createElement("p");
-                        time.textContent = item.time;
-                        div.appendChild(time);
                     }
                     infoplace.appendChild(div);
                 });
