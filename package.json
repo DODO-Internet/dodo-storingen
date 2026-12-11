@@ -5,6 +5,8 @@
   },
   "scripts": {
     "watch": "tsc --watch",
-    "build": "tsc"
+    "build": "tsc",
+    "watch:browser": "tsc -p tsconfig.browser.json --watch",
+    "build:browser": "tsc -p tsconfig.browser.json"
   }
 }
