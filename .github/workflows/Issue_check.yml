@@ -2,7 +2,7 @@ name: Issue Handler
 
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [opened, edited, labeled, unlabeled]
   issue_comment:
     types: [created, edited]
 
@@ -73,6 +73,7 @@ jobs:
           COMMENT_ID: ${{ github.event.comment.id }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
           UPLOAD_TIME: ${{ github.event.issue.created_at }}
+          REMOVED_LABEL: ${{ github.event.label.name }}
 
       - name: Commit and push data.json
         run: |
