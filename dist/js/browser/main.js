@@ -1,10 +1,9 @@
-"use strict";
 async function loadData() {
     const response = await fetch("data.json");
     const data = await response.json();
-    console.log(data);
     const infoplace = document.querySelector('.uptime_info_container');
     if (infoplace) {
+        console.log(infoplace);
         Object.entries(data).forEach(([server, serverData]) => {
             if (Array.isArray(serverData.items)) {
                 serverData.items.forEach((item) => {
@@ -34,3 +33,4 @@ async function loadData() {
     }
 }
 loadData();
+export {};
