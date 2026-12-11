@@ -1,18 +1,5 @@
 {
   "server-1": {},
-  "server-2": {
-    "items": [
-      {
-        "title": "dit is een test",
-        "text": "een prachtige test jonguh komop doe het. pls. nu dan? T-T. PLS UWU! nu ook nog? nu wel pls UwU........\n",
-        "time": "2026-12-07T14:19:19Z"
-      },
-      {
-        "title": "",
-        "text": "titateston NOW?",
-        "time": "2026-12-07T14:19:19Z"
-      }
-    ]
-  },
+  "server-2": {},
   "server-3": {}
 }
