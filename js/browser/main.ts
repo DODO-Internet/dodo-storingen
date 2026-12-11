@@ -8,8 +8,9 @@ interface Data {
 }
 
 async function loadData() {
-    const response = await fetch("./data.json");
+    const response = await fetch("data.json");
     const data: Data = await response.json();
+    console.log(data);
 
     const infoplace = document.querySelector('.uptime_info_container');
     if(infoplace){
