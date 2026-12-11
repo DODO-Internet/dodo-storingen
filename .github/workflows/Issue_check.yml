@@ -57,22 +57,19 @@ jobs:
             "repos/$REPO/issues/$ISSUE_NUMBER/comments" \
             > comments.json
 
+      - name: Set upload time
+        run: |
+          echo "UPLOAD_TIME=$(date -u -d '${{ github.event.issue.created_at }}' '+%Y-%m-%d %H:%M:%S')" >> $GITHUB_ENV
+
       - name: Run TypeScript script
         run: npx tsx js/create_json.ts
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_ACTION: ${{ github.event.action }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           TRIGGERED_BY: ${{ github.actor }}
           COMMENT_BODY: ${{ github.event.comment.body }}
-          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
-          COMMENT_ID: ${{ github.event.comment.id }}
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
-          UPLOAD_TIME: ${{ github.event.issue.created_at }}
           REMOVED_LABEL: ${{ github.event.label.name }}
 
       - name: Commit and push data.json
