@@ -61,13 +61,12 @@ async function Checksite() {
         await sleep(1000);
         i--;
     }
-    const has_issue = document.getElementById(".uptime_info_container");
-    alert(has_issue);
-    if (!has_issue) {
-        window.location.replace("http://localhost:3000");
+    const has_issue = document.getElementsByClassName("uptime_info_container");
+    if (has_issue) {
+        window.location.replace(document.URL);
     }
     else {
-        window.location.replace(document.URL);
+        window.location.replace("http://localhost:3000");
     }
 }
 window.onload = function () {
