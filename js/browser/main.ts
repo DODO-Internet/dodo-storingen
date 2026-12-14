@@ -1,5 +1,4 @@
 import { info } from "node:console";
-
 interface Update {
     title: string;
     text: string;
@@ -16,10 +15,13 @@ async function loadData() {
     const response = await fetch("data.json");
     const data: Data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
-    console.log(infoplace);
-    alert();
+
+    const trying_to_reach = document.querySelector('.trying_to_reach');
+    if(trying_to_reach){
+        trying_to_reach.innerHTML = document.URL
+    }
+
     if(infoplace){
-        console.log(infoplace.children.length === 0);
 
         Object.entries(data).forEach(([server, serverData]) => {
             if (Array.isArray(serverData.items)) {
@@ -49,7 +51,7 @@ async function loadData() {
 
             }
         });
-        alert(infoplace.children.length === 0);
+
         if(infoplace.children.length === 0){
             const div = document.createElement('div');
             div.textContent = "er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken neem dan contact op met DODO.nl/Studioviv.nl";
