@@ -24,11 +24,6 @@ async function loadData() {
     if(infoplace){
 
         Object.entries(data).forEach(([server, serverData]) => {
-            
-            const server_div = document.createElement('div');
-            server_div.className = 'server_name';
-            server_div.textContent = server;
-            infoplace.appendChild(server_div);
 
             if (Array.isArray(serverData.items)) {
 
@@ -38,7 +33,7 @@ async function loadData() {
 
                     if(item.title){
                         const title = document.createElement("h1");
-                        title.textContent = item.title;
+                        title.textContent = item.title + " server:" +  server;
                         div.appendChild(title);
                     }
                     if(item.time){
