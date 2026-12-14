@@ -1,0 +1,79 @@
+name: Issue Handler
+
+on:
+  issues:
+    types: [closed]
+
+jobs:
+  run-script:
+    if: contains(github.event.issue.labels.*.name, 'Storing')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: read
+
+    steps:
+      - name: Check write permissions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+        run: |
+          PERMISSION=$(gh api \
+            "repos/$REPO/collaborators/$ACTOR/permission" \
+            --jq '.permission')
+
+          echo "User permission: $PERMISSION"
+
+          if [[ "$PERMISSION" != "write" && "$PERMISSION" != "admin" && "$PERMISSION" != "maintain" ]]; then
+            echo "User does not have write access"
+            exit 1
+          fi
+
+          echo "User has sufficient permissions"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Get all issue comments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh api \
+            --paginate \
+            "repos/$REPO/issues/$ISSUE_NUMBER/comments" \
+            > comments.json
+
+      - name: Set upload time
+        run: |
+          echo "UPLOAD_TIME=$(date -u -d '${{ github.event.issue.created_at }}' '+%Y-%m-%d %H:%M:%S')" >> $GITHUB_ENV
+
+      - name: Run TypeScript script
+        run: npx tsx js/backend/create_json.ts
+        env:
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+
+      - name: Commit and push data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update data.json"
+            git push
+          else
+            echo "No changes to commit"
+          fi
