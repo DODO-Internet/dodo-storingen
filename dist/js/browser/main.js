@@ -13,8 +13,11 @@ async function loadData() {
                     const div = document.createElement('div');
                     div.className = 'info_keeper';
                     if (item.title) {
+                        const server_name = document.createElement("h2");
+                        server_name.textContent = "server: " + server;
+                        div.appendChild(server_name);
                         const title = document.createElement("h1");
-                        title.textContent = item.title + " server: " + server;
+                        title.textContent = item.title;
                         div.appendChild(title);
                     }
                     if (item.time) {
