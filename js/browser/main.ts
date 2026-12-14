@@ -93,7 +93,7 @@ async function Checksite(){
             });
 
             if (response.ok) {
-                window.location.replace(document.URL);
+                window.location.replace(TRY_URL);
                 process.exit();
             }
         }catch{}
@@ -107,5 +107,5 @@ async function Checksite(){
         i--;
     }
     await checkWebsite();
-    Checksite()
+    await Checksite()
 }

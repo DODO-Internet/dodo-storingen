@@ -61,7 +61,7 @@ async function Checksite() {
                 cache: "no-store",
             });
             if (response.ok) {
-                window.location.replace(document.URL);
+                window.location.replace(TRY_URL);
                 process.exit();
             }
         }
@@ -75,6 +75,6 @@ async function Checksite() {
         i--;
     }
     await checkWebsite();
-    Checksite();
+    await Checksite();
 }
 export {};
