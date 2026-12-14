@@ -31,6 +31,9 @@ header
 uptime
 
 ------------------------------ */
+.uptime_info_container{
+    width: 100%;
+}    
 .uptime_container{
     width: 100%;
     padding: 20px;
