@@ -1,4 +1,4 @@
-name: Issue Handler
+name: Storing open/update handler
 
 on:
   issues:

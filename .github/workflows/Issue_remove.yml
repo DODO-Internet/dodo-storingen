@@ -1,4 +1,4 @@
-name: Issue Handler
+name: Storing close handler
 
 on:
   issues:
@@ -60,7 +60,7 @@ jobs:
           echo "UPLOAD_TIME=$(date -u -d '${{ github.event.issue.created_at }}' '+%Y-%m-%d %H:%M:%S')" >> $GITHUB_ENV
 
       - name: Run TypeScript script
-        run: npx tsx js/backend/create_json.ts
+        run: npx tsx js/backend/remove_json.ts
         env:
           ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
 
