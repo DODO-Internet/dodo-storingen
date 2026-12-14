@@ -57,6 +57,9 @@ uptime
 .info_keeper > *{
     flex: 50%;
 }
+.info_keeper > h2{
+    flex: 100%;
+}
 .info_keeper > p{
     flex: 100%;
 }
