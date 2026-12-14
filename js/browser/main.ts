@@ -83,7 +83,7 @@ function sleep(ms: number): Promise<void> {
 
 async function Checksite(){
 
-    const TRY_URL = "https://localhost:3000";
+    const TRY_URL = "http://localhost:3000/";
 
     async function checkWebsite(): Promise<void> {
         try {

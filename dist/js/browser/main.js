@@ -53,7 +53,7 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 async function Checksite() {
-    const TRY_URL = "https://localhost:3000";
+    const TRY_URL = "http://localhost:3000/";
     async function checkWebsite() {
         try {
             const response = await fetch(TRY_URL, {
