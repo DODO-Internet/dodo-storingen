@@ -96,7 +96,7 @@ async function Checksite(){
     if(has_issue == null){
         window.location.replace("http://localhost:3000");
     }else{
-        location.reload();
+        window.location.replace(document.URL);
     }
 }
 
