@@ -33,7 +33,7 @@ async function loadData() {
 
                     if(item.title){
                         const title = document.createElement("h1");
-                        title.textContent = item.title + " server:" +  server;
+                        title.textContent = item.title + " server: " +  server;
                         div.appendChild(title);
                     }
                     if(item.time){
