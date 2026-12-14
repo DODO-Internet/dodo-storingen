@@ -100,7 +100,7 @@ async function Checksite(){
     }
 
     const timer = document.querySelector('.timer');
-    let i: number = 30
+    let i: number = 5
     while(i !== 0){
         timer.textContent = i;
         await sleep(1000)

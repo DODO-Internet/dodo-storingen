@@ -69,7 +69,7 @@ async function Checksite() {
         catch { }
     }
     const timer = document.querySelector('.timer');
-    let i = 30;
+    let i = 5;
     while (i !== 0) {
         timer.textContent = i;
         await sleep(1000);
