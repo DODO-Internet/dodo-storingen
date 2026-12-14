@@ -62,7 +62,7 @@ async function Checksite() {
         i--;
     }
     const has_issue = document.querySelector(".uptime_info_container");
-    if (has_issue == null) {
+    if (!has_issue) {
         window.location.replace("http://localhost:3000");
     }
     else {
