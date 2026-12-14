@@ -13,7 +13,10 @@ var cf_worker_default = {
         method: "HEAD"
       });
       if (response.ok) {
-        return await fetch(try_url + new URL(request.url).pathname);
+        return Response.redirect(
+          try_url + url.pathname + url.search,
+          302
+        );
       }
     } catch (error) {
       console.log(error);
@@ -71,7 +74,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-LbQRwo/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-TbQLGk/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -103,7 +106,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-LbQRwo/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-TbQLGk/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

@@ -11,7 +11,10 @@ export default {
       });
 
       if (response.ok) {
-        return await fetch(try_url + new URL(request.url).pathname);
+        return Response.redirect(
+          try_url + url.pathname + url.search,
+          302
+        );
       }
     } catch (error) {
       console.log(error);

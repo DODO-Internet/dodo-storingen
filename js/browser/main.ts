@@ -72,3 +72,40 @@ async function loadData() {
     }
 }
 loadData();
+
+window.onload = function() {
+  Checksite();
+};
+
+function sleep(ms: number): Promise<void> {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function Checksite(){
+
+    const TRY_URL = document.URL;
+
+    async function checkWebsite(): Promise<void> {
+        try {
+            const response = await fetch(TRY_URL, {
+            method: "HEAD",
+            cache: "no-store",
+            });
+
+            if (response.ok) {
+                window.location.replace(document.URL);
+                process.exit();
+            }
+        }catch{}
+    }
+
+    const timer = document.querySelector('.timer');
+    let i: number = 30
+    while(i !== 0){
+        timer.textContent = i;
+        await sleep(1000)
+        i--;
+    }
+    await checkWebsite();
+    Checksite()
+}
