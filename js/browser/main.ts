@@ -75,7 +75,6 @@ async function loadData() {
         // }
     }
 }
-loadData();
 
 function sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -92,7 +91,7 @@ async function Checksite(){
     }
     
     const has_issue = document.getElementsByClassName("uptime_info_container");
-    if (has_issue) {
+    if (has_issue.length > 0) {
         window.location.replace(document.URL);
     } else {
         window.location.replace("http://localhost:3000");
@@ -100,5 +99,6 @@ async function Checksite(){
 }
 
 window.onload = function() {
-  Checksite();
+    loadData();
+    Checksite();
 };

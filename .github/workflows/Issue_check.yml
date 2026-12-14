@@ -2,7 +2,7 @@ name: Storing open/update handler
 
 on:
   issues:
-    types: [opened, edited, labeled, unlabeled]
+    types: [opened, edited, labeled, unlabeled, reopened]
   issue_comment:
     types: [created, edited]
 
