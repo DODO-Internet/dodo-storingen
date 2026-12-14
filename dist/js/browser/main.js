@@ -60,6 +60,7 @@ async function Checksite() {
                 method: "HEAD",
                 cache: "no-store",
             });
+            alert(response);
             if (response.ok) {
                 window.location.replace(TRY_URL);
                 process.exit();
