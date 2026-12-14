@@ -53,29 +53,25 @@ async function loadData() {
             }
         });
 
-        if(infoplace.children.length === 0){
-            const div = document.createElement('div');
-            div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken, neem dan contact op met ";
+        // if(infoplace.children.length === 0){
+        //     const div = document.createElement('div');
+        //     div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken, neem dan contact op met ";
 
-            const dodo = document.createElement("a");
-            dodo.href = "https://DODO.nl";
-            dodo.textContent = "DODO";
+        //     const dodo = document.createElement("a");
+        //     dodo.href = "https://DODO.nl";
+        //     dodo.textContent = "DODO";
 
-            const studioviv = document.createElement("a");
-            studioviv.href = "https://Studioviv.nl";
-            studioviv.textContent = "Studioviv";
+        //     const studioviv = document.createElement("a");
+        //     studioviv.href = "https://Studioviv.nl";
+        //     studioviv.textContent = "Studioviv";
 
-            div.append(dodo, " of ", studioviv);
+        //     div.append(dodo, " of ", studioviv);
 
-            infoplace.appendChild(div);
-        }
+        //     infoplace.appendChild(div);
+        // }
     }
 }
 loadData();
-
-window.onload = function() {
-  Checksite();
-};
 
 function sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -83,29 +79,23 @@ function sleep(ms: number): Promise<void> {
 
 async function Checksite(){
 
-    const TRY_URL = "http://localhost:3000/";
-
-    async function checkWebsite(): Promise<void> {
-        try {
-            const response = await fetch(TRY_URL, {
-            method: "HEAD",
-            cache: "no-store",
-            });
-            alert(response)
-            if (response.ok) {
-                window.location.replace(TRY_URL);
-                process.exit();
-            }
-        }catch{}
-    }
-
     const timer = document.querySelector('.timer');
     let i: number = 5
     while(i !== 0){
+        // this works, i dont know why ist an "error" 
         timer.textContent = i;
         await sleep(1000)
         i--;
     }
-    await checkWebsite();
-    await Checksite()
+    
+    const has_issue = document.querySelector(".uptime_info_container");
+    if(has_issue == null){
+        window.location.replace("http://localhost:3000");
+    }else{
+        location.reload();
+    }
 }
+
+window.onload = function() {
+  Checksite();
+};
