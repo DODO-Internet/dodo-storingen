@@ -24,6 +24,12 @@ async function loadData() {
     if(infoplace){
 
         Object.entries(data).forEach(([server, serverData]) => {
+            
+            const server_div = document.createElement('div');
+            server_div.className = 'server_name';
+            server_div.textContent = server;
+            infoplace.appendChild(server_div);
+
             if (Array.isArray(serverData.items)) {
 
                 serverData.items.forEach((item) => {
@@ -65,7 +71,7 @@ async function loadData() {
             studioviv.textContent = "Studioviv";
 
             div.append(dodo, " of ", studioviv);
-            
+
             infoplace.appendChild(div);
         }
     }
