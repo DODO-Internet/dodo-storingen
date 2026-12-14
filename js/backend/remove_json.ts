@@ -12,7 +12,7 @@ issuelabel.forEach(label => {
     }
 
     const save = JSON.parse(fs.readFileSync("data.json", "utf-8"));
-    save[label] = [];
+    save[label] = {};
 
     fs.writeFileSync(
         "data.json",
