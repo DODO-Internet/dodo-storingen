@@ -1,31 +1,24 @@
-const PRIMARY_URL = "http://localhost:3000";
-const FALLBACK_URL = "https://dodo-internet.github.io/dodo-storingen/";
+const try_url = "http://localhost:3000";
+const fail_url = "https://dodo-internet.github.io/dodo-storingen";
 
 export default {
-  async fetch(
-    request: Request,
-    env: Env,
-    ctx: ExecutionContext
-  ): Promise<Response> {
-
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    const path = url.pathname + url.search;
     try {
-      const response = await fetch(PRIMARY_URL, {
+      const response = await fetch(try_url, {
         method: "HEAD",
-        signal: AbortSignal.timeout(3000)
       });
 
       if (response.ok) {
-        return Response.redirect(
-          new URL(request.url).origin === PRIMARY_URL
-            ? PRIMARY_URL
-            : PRIMARY_URL + new URL(request.url).pathname,
-          302
-        );
+        return await fetch(try_url + new URL(request.url).pathname);
       }
     } catch (error) {
-      console.log("Primary website is unavailable");
+      console.log(error);
     }
 
-    return Response.redirect(FALLBACK_URL, 302);
-  },
+    return await fetch(fail_url + path, {
+      method: request.method,
+    });
+  }
 };

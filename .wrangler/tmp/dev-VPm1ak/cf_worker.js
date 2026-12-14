@@ -2,25 +2,25 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
 // js/backend/cf_worker.ts
-var PRIMARY_URL = "http://localhost:3000";
-var FALLBACK_URL = "https://dodo-internet.github.io/dodo-storingen/";
+var try_url = "http://localhost:3000";
+var fail_url = "https://dodo-internet.github.io/dodo-storingen";
 var cf_worker_default = {
-  async fetch(request, env, ctx) {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const path = url.pathname + url.search;
     try {
-      const response = await fetch(PRIMARY_URL, {
-        method: "HEAD",
-        signal: AbortSignal.timeout(3e3)
+      const response = await fetch(try_url, {
+        method: "HEAD"
       });
       if (response.ok) {
-        return Response.redirect(
-          new URL(request.url).origin === PRIMARY_URL ? PRIMARY_URL : PRIMARY_URL + new URL(request.url).pathname,
-          302
-        );
+        return await fetch(try_url + new URL(request.url).pathname);
       }
     } catch (error) {
-      console.log("Primary website is unavailable");
+      console.log(error);
     }
-    return Response.redirect(FALLBACK_URL, 302);
+    return await fetch(fail_url + path, {
+      method: request.method
+    });
   }
 };
 
@@ -71,7 +71,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-WOv73O/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-fvmmGZ/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -103,7 +103,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-WOv73O/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-fvmmGZ/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

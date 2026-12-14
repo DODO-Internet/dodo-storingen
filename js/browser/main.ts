@@ -17,8 +17,9 @@ async function loadData() {
     const data: Data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
     console.log(infoplace);
+    alert();
     if(infoplace){
-        console.log(infoplace.children.length === 0)
+        console.log(infoplace.children.length === 0);
 
         Object.entries(data).forEach(([server, serverData]) => {
             if (Array.isArray(serverData.items)) {
