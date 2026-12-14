@@ -33,7 +33,14 @@ async function loadData() {
         });
         if (infoplace.children.length === 0) {
             const div = document.createElement('div');
-            div.textContent = "er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken neem dan contact op met DODO.nl/Studioviv.nl";
+            div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken, neem dan contact op met ";
+            const dodo = document.createElement("a");
+            dodo.href = "https://DODO.nl";
+            dodo.textContent = "DODO";
+            const studioviv = document.createElement("a");
+            studioviv.href = "https://Studioviv.nl";
+            studioviv.textContent = "Studioviv";
+            div.append(dodo, " of ", studioviv);
             infoplace.appendChild(div);
         }
     }
