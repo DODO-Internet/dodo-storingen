@@ -1,0 +1,5 @@
+{
+  "name": "my-worker",
+  "main": "js/backend/cf_worker.ts",
+  "compatibility_date": "2026-12-14"
+}

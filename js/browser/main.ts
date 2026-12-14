@@ -17,7 +17,6 @@ async function loadData() {
     const data: Data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
     if(infoplace){
-        console.log(infoplace);
 
         Object.entries(data).forEach(([server, serverData]) => {
             if (Array.isArray(serverData.items)) {
@@ -45,6 +44,9 @@ async function loadData() {
                     infoplace.appendChild(div);
                 });
 
+            }else{
+                const div = document.createElement('div');
+                div.textContent = "er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken neem dan contact op met DODO.nl/Studioviv.nl";
             }
         });
     }

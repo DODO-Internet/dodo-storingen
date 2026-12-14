@@ -1,12 +1,15 @@
 {
-  "devDependencies": {
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
-  },
   "scripts": {
     "watch": "tsc --watch",
     "build": "tsc",
+
     "watch:browser": "tsc -p tsconfig.browser.json --watch",
-    "build:browser": "tsc -p tsconfig.browser.json"
+    "build:browser": "tsc -p tsconfig.browser.json",
+
+    "typecheck:worker": "tsc -p tsconfig.worker.json",
+    "typecheck:node": "tsc -p tsconfig.node.json",
+
+    "dev:worker": "wrangler dev",
+    "types:worker": "wrangler types"
   }
 }
