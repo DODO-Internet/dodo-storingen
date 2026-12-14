@@ -12,7 +12,7 @@ interface Data {
 }
 
 async function loadData() {
-    const response = await fetch("data.json");
+    const response = await fetch(`/data/status.json?t=${Date.now()}`);
     const data: Data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
 
@@ -82,7 +82,6 @@ function sleep(ms: number): Promise<void> {
 }
 
 async function Checksite(){
-
     const timer = document.querySelector('.timer');
     let i: number = 5
     while(i !== 0){
