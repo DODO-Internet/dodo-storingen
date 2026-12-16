@@ -1,5 +1,9 @@
 async function loadData() {
     const response = await fetch('data.json');
+    {
+        cache: "no-store";
+    }
+    ;
     const data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
     const trying_to_reach = document.querySelector('.trying_to_reach');
