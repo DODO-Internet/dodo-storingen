@@ -11,5 +11,6 @@
   "include": [
     "js/backend/cf_worker.ts",
     "js/backend/worker-configuration.d.ts"
-  ]
+  ],
+  "exclude": ["js/backend/cf_worker_cron.ts"]
 }
