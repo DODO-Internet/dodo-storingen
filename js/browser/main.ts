@@ -12,11 +12,11 @@ interface Data {
 }
 
 async function loadData() {
-    const response = await fetch(`/data/status.json?t=${Date.now()}`);
+    const response = await fetch('data.json');
     const data: Data = await response.json();
-    const infoplace = document.querySelector('.uptime_info_container');
+    const infoplace: Element | null = document.querySelector('.uptime_info_container');
 
-    const trying_to_reach = document.querySelector('.trying_to_reach');
+    const trying_to_reach: Element | null = document.querySelector('.trying_to_reach');
     if(trying_to_reach){
         trying_to_reach.innerHTML = document.URL
     }
@@ -59,7 +59,7 @@ async function loadData() {
 
         // if(infoplace.children.length === 0){
         //     const div = document.createElement('div');
-        //     div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken, neem dan contact op met ";
+        //     div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien neem dan contact op met ";
 
         //     const dodo = document.createElement("a");
         //     dodo.href = "https://DODO.nl";
@@ -81,11 +81,12 @@ function sleep(ms: number): Promise<void> {
 }
 
 async function Checksite(){
-    const timer = document.querySelector('.timer');
+    const timer: Element | null = document.querySelector('.timer');
     let i: number = 5
     while(i !== 0){
-        // this works, i dont know why ist an "error" 
-        timer.textContent = i;
+        if(timer){
+            timer.textContent = String(i);
+        }
         await sleep(1000)
         i--;
     }
