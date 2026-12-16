@@ -12,7 +12,7 @@ interface Data {
 }
 
 async function loadData() {
-    const response = await fetch('data.json');
+    const response = await fetch('data.json', { cache: 'no-store' });
     const data: Data = await response.json();
     const infoplace: Element | null = document.querySelector('.uptime_info_container');
 
