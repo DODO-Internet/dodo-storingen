@@ -1,5 +1,5 @@
 async function loadData() {
-    const response = await fetch('/data/status.json');
+    const response = await fetch('data.json');
     const data = await response.json();
     const infoplace = document.querySelector('.uptime_info_container');
     const trying_to_reach = document.querySelector('.trying_to_reach');
@@ -36,7 +36,7 @@ async function loadData() {
         });
         // if(infoplace.children.length === 0){
         //     const div = document.createElement('div');
-        //     div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien na de site nog eens te bezoeken, neem dan contact op met ";
+        //     div.textContent = "Er zijn momenteel geen storingen bekend. Als u deze pagina blijft zien neem dan contact op met ";
         //     const dodo = document.createElement("a");
         //     dodo.href = "https://DODO.nl";
         //     dodo.textContent = "DODO";
@@ -55,8 +55,9 @@ async function Checksite() {
     const timer = document.querySelector('.timer');
     let i = 5;
     while (i !== 0) {
-        // this works, i dont know why ist an "error" 
-        timer.textContent = i;
+        if (timer) {
+            timer.textContent = String(i);
+        }
         await sleep(1000);
         i--;
     }
