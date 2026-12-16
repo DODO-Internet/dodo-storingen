@@ -82,7 +82,7 @@ function sleep(ms: number): Promise<void> {
 
 async function Checksite(){
     const timer: Element | null = document.querySelector('.timer');
-    let i: number = 5
+    let i: number = 30
     while(i !== 0){
         if(timer){
             timer.textContent = String(i);

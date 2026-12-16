@@ -53,7 +53,7 @@ function sleep(ms) {
 }
 async function Checksite() {
     const timer = document.querySelector('.timer');
-    let i = 5;
+    let i = 30;
     while (i !== 0) {
         if (timer) {
             timer.textContent = String(i);
