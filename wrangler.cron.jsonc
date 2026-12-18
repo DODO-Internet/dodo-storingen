@@ -2,5 +2,8 @@
   "name": "mijn-cron-2",
   "main": "js/backend/cf_worker_cron.ts",
   "compatibility_date": "2025-01-01",
-  "triggers": { "crons": ["*/5 * * * *"] }
+  "triggers": { "crons": ["*/1 * * * *"] },
+  "observability": {
+    "enabled": true
+  }
 }

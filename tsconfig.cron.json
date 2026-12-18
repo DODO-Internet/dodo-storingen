@@ -9,5 +9,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["js/backend/cf_worker_cron.ts", "js/backend/cron-env.d.ts"]
+  "include": ["js/backend/cf_worker_cron.ts", "js/backend/worker-configuration.d.ts"]
 }
