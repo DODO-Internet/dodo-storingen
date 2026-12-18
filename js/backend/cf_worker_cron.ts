@@ -7,8 +7,8 @@ import { connect } from "cloudflare:sockets";
 async function tcpCheck(
   ip: string,
   port: number,
-  timeoutMs = 5000,
 ): Promise<boolean> {
+  console.log("connect");
   const socket = connect({ hostname: ip, port });
 
   let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -19,7 +19,7 @@ async function tcpCheck(
       new Promise<never>((_, reject) => {
         timeout = setTimeout(() => {
           reject(new Error("Timeout"));
-        }, timeoutMs);
+        }, 500);
       }),
     ]);
 
@@ -28,9 +28,8 @@ async function tcpCheck(
     return false;
   } finally {
     if (timeout) clearTimeout(timeout);
-
     try {
-      await socket.close();
+      socket.close();
     } catch {}
   }
 }
@@ -47,9 +46,13 @@ export default {
     );
 
     // SERVERS is a cloudflare secret var
+    // op cloudflare
     const servers: string[] = JSON.parse(env.SERVERS);
+    // lokaal testen
+    // const servers: string[] = require("../../secret/server_ips.json");
 
     let i = 1;
+    const down: string[] = [];
 
     for (const ip of servers) {
       const online = await tcpCheck(ip, 443);
@@ -58,7 +61,41 @@ export default {
         `Server ${i}: ${online ? "ONLINE" : "OFFLINE"}`
       );
 
+      if (!online) {
+        down.push( "server"+i+" is offline");
+      }
+
       i++;
     }
+    
+    let downcount: number = await env.STATUS_KV.get("downcount") ?? 0;
+    if(down.length > 0){
+      downcount++;
+    }else{
+      downcount = 0;
+    }
+
+    console.log(downcount);
+    if(downcount > 3){
+      console.log(
+        "slack bedricht"
+      );
+      // cloudflare testen
+      const webhookUrl: string = JSON.parse(env.Webhookurl);
+      // lokaal testen
+      // const webhookUrl: string = require("../../secret/slackurl.json");
+
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: `🚨🚨🚨 Server(s) offline! 🚨🚨🚨 
+                \n${down.join("\n")}`,
+        }),
+      });
+    }
+    await env.STATUS_KV.put("downcount", downcount);
   },
 } satisfies ExportedHandler<Env>;

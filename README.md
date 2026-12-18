@@ -116,3 +116,6 @@ Het gedrag is als volgt:
 2. Is dat zo, dan wordt de gebruiker naar die site doorgestuurd.
 3. Is dat niet zo, dan wordt de statuspagina opgehaald.
 4. Staat er na de wachttijd niets in `data.json`, dan wordt de gebruiker teruggestuurd naar de site die hij of zij probeerde te bereiken.
+
+Er is ook een worker die de status controleerd. deze kan je vinden in js/backend/cf_worker_cron.ts 
+hier hoef je inprincipe nooit iets aan te doen. informatie over hoe je deze update staat boven aan de file.
