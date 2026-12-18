@@ -1,6 +1,12 @@
 // npx wrangler deploy -c wrangler.cron.jsonc
 // use above command to update worker in cloudflare
 
+// please be aware that the following 2 codes are seen as "invalid code" in visual studio code:
+// JSON.parse(env.var);
+// env.var.get
+// these 2 are REQUIRED to funtion! these are cloudflare variables that visual studio cant know of so it sees it as invalid/non existent
+
+
 
 import { connect } from "cloudflare:sockets";
 
@@ -46,9 +52,9 @@ export default {
     );
 
     // SERVERS is a cloudflare secret var
-    // op cloudflare
+    // on cloudflare
     const servers: string[] = JSON.parse(env.SERVERS);
-    // lokaal testen
+    // local testing
     // const servers: string[] = require("../../secret/server_ips.json");
 
     let i = 1;
@@ -80,9 +86,9 @@ export default {
       console.log(
         "slack bedricht"
       );
-      // cloudflare testen
+      // cloudflare testing
       const webhookUrl: string = JSON.parse(env.Webhookurl);
-      // lokaal testen
+      // local testing
       // const webhookUrl: string = require("../../secret/slackurl.json");
 
       const response = await fetch(webhookUrl, {
@@ -95,6 +101,9 @@ export default {
                 \n${down.join("\n")}`,
         }),
       });
+
+      // email can be put here with something like the google gmail api
+      
     }
     await env.STATUS_KV.put("downcount", downcount);
   },
