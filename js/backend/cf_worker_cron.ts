@@ -56,6 +56,14 @@ export default {
     const servers: string[] = JSON.parse(env.SERVERS);
     // local testing
     // const servers: string[] = require("../../secret/server_ips.json");
+    // espected json:
+    // [
+    //   "server",
+    //   "server",
+    //   "server",
+    //   "server",
+    //   "server"
+    // ]
 
     let i = 1;
     const down: string[] = [];
